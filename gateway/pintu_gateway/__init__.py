@@ -1,0 +1,1 @@
+"""Pintu Pintar gateway"""
