@@ -88,11 +88,11 @@ jobs:
       - run: uv sync
       - run: uv run ruff check .
       - run: uv run pytest
-      - run: tar czf gateway.tar.gz --exclude=.venv --exclude=__pycache__ --exclude=.pytest_cache --exclude=.ruff_cache --exclude=gateway.tar.gz .
+      - run: tar czf ../gateway.tar.gz --exclude=.venv --exclude=__pycache__ --exclude=.pytest_cache --exclude=.ruff_cache .
       - uses: actions/upload-artifact@v4
         with:
           name: gateway
-          path: gateway/gateway.tar.gz
+          path: gateway.tar.gz
 
   release:
     needs: [detect, build-flutter, build-firmware, build-gateway]
